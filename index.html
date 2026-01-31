@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>VIỆT SỬ SỐ — Bảo Tàng Ký Ức</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="noise-overlay"></div>
+
+  <header class="navbar">
+    <div class="brand">VIỆT SỬ SỐ</div>
+    <nav class="nav-links">
+      <a href="#home">Trang chủ</a>
+      <a href="#map">Bản đồ</a>
+      <a href="#library">Thư viện</a>
+      <a href="#contribute">Ký ức</a>
+      <a href="#about">Về dự án</a>
+    </nav>
+
+    <div class="auth-area" id="auth-area">
+      </div>
+  </header>
+
+  <main>
+    <section id="home" class="panel hero">
+      <div class="hero-content">
+        <h1 class="fade-in-up">Dòng Chảy Ký Ức</h1>
+        <p class="lead fade-in-up delay-1">Một bảo tàng số lưu giữ những câu chuyện chưa từng được kể, nơi lịch sử sống lại qua từng trang sách.</p>
+        <div class="cta fade-in-up delay-2">
+          <a class="btn primary" href="#library">Khám phá Thư viện</a>
+          <a class="btn outline" href="#contribute">Gửi gắm Ký ức</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="map" class="panel">
+      <div class="section-header">
+        <h2>Bản Đồ Ký Ức</h2>
+        <div class="divider"></div>
+        <p class="muted">Chạm vào những điểm sáng để mở lại quá khứ</p>
+      </div>
+      <div class="map-wrap border-frame">
+        <img src="ban-do-viet-nam.png" alt="Bản đồ Việt Nam" class="map-image" />
+        <button class="map-thumb pulse" style="top:38%; left:54%;" data-id="0" title="Hà Nội">
+          <img src="anh1.jpg" alt="thumb1" />
+        </button>
+        <button class="map-thumb pulse" style="top:62%; left:34%;" data-id="1" title="Miền Tây">
+          <img src="anh2.jpg" alt="thumb2" />
+        </button>
+      </div>
+    </section>
+
+    <section id="library" class="panel">
+      <div class="section-header">
+        <h2>Thư Viện Thời Gian</h2>
+        <div class="divider"></div>
+      </div>
+      <div id="memory-list" class="memory-grid"></div>
+    </section>
+
+    <section id="contribute" class="panel light-bg">
+      <div class="section-header">
+        <h2>Đóng Góp Tư Liệu</h2>
+        <p class="muted">Bạn cần <span id="auth-required-text" class="highlight">đăng nhập</span> để viết tiếp câu chuyện.</p>
+      </div>
+      <div id="contrib-wrap">
+        <form id="contrib-form" class="form hidden vintage-form">
+          <div class="form-group">
+            <label>Người kể chuyện</label>
+            <input id="input-author" placeholder="Họ và tên..." required />
+          </div>
+          <div class="form-group">
+            <label>Tiêu đề ký ức</label>
+            <input id="input-title" placeholder="Một buổi chiều năm ấy..." required />
+          </div>
+          <div class="form-group">
+            <label>Lời kể</label>
+            <textarea id="input-text" rows="6" placeholder="Viết lại những gì bạn nhớ..." required></textarea>
+          </div>
+          <div class="row">
+            <div class="form-group">
+              <label>Ảnh minh họa (URL/File)</label>
+              <input id="input-image" placeholder="anh1.jpg..." />
+            </div>
+            <div class="form-group">
+              <label>Video tư liệu (URL/File)</label>
+              <input id="input-video" placeholder="video.mp4..." />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" id="sample" class="btn text-only">Chèn mẫu thử</button>
+            <button type="submit" class="btn primary">Lưu trữ</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="about" class="panel">
+      <h2>Về Dự Án</h2>
+      <p style="max-width: 700px; margin: 0 auto; line-height: 1.8;">
+        VIỆT SỬ SỐ không chỉ là một kho lưu trữ, mà là nơi cộng đồng cùng nhau dệt nên bức tranh lịch sử sống động. Mỗi ký ức của bạn là một mảnh ghép quý giá của thời gian.
+      </p>
+    </section>
+  </main>
+
+  <div id="book-modal" class="modal hidden" aria-hidden="true">
+    <div class="backdrop" id="modal-backdrop"></div>
+    <div class="book-scene">
+      <button id="modal-close" class="modal-close" title="Đóng">✕</button>
+      
+      <div class="book-perspective">
+        <div id="book-stack" class="book-stack">
+          </div>
+      </div>
+
+      <div class="book-controls">
+        <button id="prev" class="btn circle-btn">←</button>
+        <div class="rating-display">
+          <div id="stars" class="stars"></div>
+          <span id="avg" class="rating-text">—</span>
+        </div>
+        <button id="next" class="btn circle-btn">→</button>
+      </div>
+
+      <div class="comments-section">
+        <h4>Cảm tưởng của độc giả</h4>
+        <div id="comments-list" class="comments-scroll"></div>
+        <div class="comment-input-area">
+          <input id="comment-input" placeholder="Viết đôi dòng suy nghĩ..." />
+          <button id="comment-send" class="btn small">Gửi</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="auth-modal" class="modal hidden">
+    <div class="backdrop" id="auth-backdrop"></div>
+    <div class="auth-card">
+      <button id="auth-close" class="modal-close black">✕</button>
+      <div class="auth-header">
+        <h3 id="auth-title">Đăng Nhập</h3>
+        <p>Để lưu giữ dòng chảy lịch sử</p>
+      </div>
+      
+      <form id="login-form" class="auth-form">
+        <input id="login-user" class="vintage-input" required placeholder="Tên đăng nhập / Email"/>
+        <input id="login-pass" class="vintage-input" type="password" required placeholder="Mật khẩu"/>
+        <button type="submit" class="btn primary full-width">Vào cửa</button>
+        <p class="switch-auth">Chưa có thẻ thư viện? <a href="#" id="go-register">Đăng ký</a></p>
+      </form>
+
+      <form id="register-form" class="auth-form hidden">
+        <input id="reg-user" class="vintage-input" required placeholder="Tên hiển thị"/>
+        <input id="reg-email" class="vintage-input" type="email" required placeholder="Email liên lạc"/>
+        <input id="reg-pass" class="vintage-input" type="password" required placeholder="Mật khẩu"/>
+        <button type="submit" class="btn primary full-width">Đăng ký</button>
+        <p class="switch-auth">Đã có thẻ? <a href="#" id="go-login">Đăng nhập</a></p>
+      </form>
+    </div>
+  </div>
+
+  <audio id="pageSound" src="page-flip.mp3" preload="auto"></audio>
+  <script src="script.js"></script>
+</body>
+</html>
